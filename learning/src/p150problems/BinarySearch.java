@@ -6,6 +6,9 @@ public class BinarySearch {
     * there are some things to remember always eliminate left and right bby updating mid=left+1 or right-1
     * but this makes its [left,right] a closed interval
     * when its a closed interval always make while loop as (left<=right) instead of left<right as this may leave edge case of leaving to check for a index value when left and right are same
+    *
+    * "Find exact value" binary search → often m-1 / m+1
+        "Find answer in a monotonic region" binary search → often m ko retain karte hain (r=m or l=m+1)
     * */
     public int searchInsert(int[] nums, int target) {
         int left=0;
