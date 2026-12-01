@@ -31,19 +31,15 @@ public class RomanToInteger {
     }
 
     public int romanToInt(String s) {
-        int ans = 0;
-        Character previous = null;
-        for (int i = s.length() - 1; i >= 0; i--) {
-            Character current = s.charAt(i);
-            Roman roman = Roman.getRomanByChar(current);
-            ans += roman.value;
-            if(previous!=null){
-                Roman preRoman = Roman.getRomanByChar(previous);
-                if(preRoman.value>roman.value){
-                    ans = ans - 2* roman.value;
-                }
+        Roman prevRoman = null;
+        int ans=0;
+        for(char c:s.toCharArray()){
+            Roman currentRoman = Roman.findByChar(c);
+            ans+=currentRoman.v;
+            if(prevRoman!=null && prevRoman.v<currentRoman.v){
+                ans-=(2*prevRoman.v);
             }
-            previous=current;
+            prevRoman=currentRoman;
         }
         return ans;
     }
